@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>単体テスト仕様書 - AI比較アプリ</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Meiryo, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .header {
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            color: white;
+        }
+        h1 {
+            margin: 0;
+            font-size: 28px;
+        }
+        .meta-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+        .test-section {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .test-section h2 {
+            color: #FF8C00;
+            border-bottom: 3px solid #FFD700;
+            padding-bottom: 10px;
+            margin-top: 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        th {
+            background: #FFD700;
+            color: #333;
+            padding: 12px;
+            text-align: left;
+            font-weight: bold;
+        }
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+        tr:hover {
+            background: #fffdf0;
+        }
+        .test-id {
+            font-weight: bold;
+            color: #FF8C00;
+            width: 100px;
+        }
+        .status-pass {
+            color: #28a745;
+            font-weight: bold;
+        }
+        .status-fail {
+            color: #dc3545;
+            font-weight: bold;
+        }
+        .status-pending {
+            color: #ffc107;
+            font-weight: bold;
+        }
+        .priority-high {
+            color: #dc3545;
+            font-weight: bold;
+        }
+        .priority-medium {
+            color: #ffc107;
+            font-weight: bold;
+        }
+        .priority-low {
+            color: #28a745;
+            font-weight: bold;
+        }
+        .notes {
+            background: #fff9e6;
+            padding: 10px;
+            border-left: 4px solid #FFD700;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🍋 単体テスト仕様書</h1>
+        <div class="meta-info">
+            <div><strong>プロジェクト:</strong> AI比較Webアプリ</div>
+            <div><strong>作成日:</strong> 2026-01-08</div>
+            <div><strong>作成者:</strong> れもんず</div>
+            <div><strong>バージョン:</strong> 1.0</div>
+        </div>
+    </div>
+
+    <div class="test-section">
+        <h2>1. API通信機能のテスト</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>テストID</th>
+                    <th>テスト項目</th>
+                    <th>テスト内容</th>
+                    <th>期待結果</th>
+                    <th>優先度</th>
+                    <th>状態</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="test-id">API-001</td>
+                    <td>Gemini API呼び出し</td>
+                    <td>正しいAPIキーでGemini APIにリクエストを送信する</td>
+                    <td>200ステータスコードとレスポンスを受け取る</td>
+                    <td class="priority-high">高</td>
+                    <td class="status-pass">✓ PASS</td>
+                </tr>
+                <tr>
+                    <td class="test-id">API-002</td>
+                    <td>ChatGPT API呼び出し</td>
+                    <td>正しいAPIキーでChatGPT APIにリクエストを送信する</td>
+                    <td>200ステータスコードとレスポンスを受け取る</td>
+                    <td class="priority-high">高</td>
+                    <td class="status-pass">✓ PASS</td>
+                </tr>
+                <tr>
+                    <td class="test-id">API-003</td>
+                    <td>Claude API呼び出し</td>
+                    <td>正しいAPIキーでClaude APIにリクエストを送信する</td>
+                    <td>200ステータスコードとレスポンスを受け取る</td>
+                    <td class="priority-high">高</td>
+                    <td class="status-pass">✓ PASS</td>
+                </tr>
+                <tr>
+                    <td class="test-id">API-004</td>
+                    <td>無効なAPIキーエラー処理</td>
+                    <td>無効なAPIキーでリクエストを送信する</td>
+                    <td>適切なエラーメッセージを表示する</td>
+                    <td class="priority-high">高</td>
+                    <td class="status-pending">⏳ 未実施</td>
+                </tr>
+                <tr>
+                    <td class="test-id">API-005</td>
+                    <td>タイムアウト処理</td>
+                    <td>APIレスポンスが30秒以上かかる場合</td>
+                    <td>タイムアウトエラーを表示し、処理を中断する</td>
+                    <td class="priority-medium">中</td>
+                    <td class="status-pending">⏳ 未実施</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="test-section">
+        <h2>2. UI表示機能のテスト</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>テストID</th>
+                    <th>テスト項目</th>
+                    <th>テスト内容</th>
+                    <th>期待結果</th>
+                    <th>優先度</th>
+                    <th>状態</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="test-id">UI-001</td>
+                    <td>テーマ切り替え</td>
+                    <td>レモンテーマを選択する</td>
+                    <td>背景色が黄色系に変わり、アイコンが🍋になる</td>
+                    <td class="priority-medium">中</td>
+                    <td class="status-pass">✓ PASS</td>
+                </tr>
+                <tr>
+                    <td class="test-id">UI-002</td>
+                    <td>レスポンシブデザイン</td>
+                    <td>画面幅を375px（スマホサイズ）にする</td>
+                    <td>レイアウトがモバイル用に変更される</td>
+                    <td class="priority-high">高</td>
+                    <td class="status-pass">✓ PASS</td>
+                </tr>
+                <tr>
+                    <td class="test-id">UI-003</td>
+                    <td>ローディング表示</td>
+                    <td>API呼び出し中の状態</td>
+                    <td>ローディングアイコンが表示される</td>
+                    <td class="priority-medium">中</td>
+                    <td class="status-pass">✓ PASS</td>
+                </tr>
+                <tr>
+                    <td class="test-id">UI-004</td>
+                    <td>エラーメッセージ表示</td>
+                    <td>API呼び出しが失敗した場合</td>
+                    <td>赤色のエラーメッセージが表示される</td>
+                    <td class="priority-high">高</td>
+                    <td class="status-pending">⏳ 未実施</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="test-section">
+        <h2>3. データ処理機能のテスト</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>テストID</th>
+                    <th>テスト項目</th>
+                    <th>テスト内容</th>
+                    <th>期待結果</th>
+                    <th>優先度</th>
+                    <th>状態</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="test-id">DATA-001</td>
+                    <td>CSVエクスポート</td>
+                    <td>比較結果をCSV形式でエクスポートする</td>
+                    <td>正しい形式のCSVファイルがダウンロードされる</td>
+                    <td class="priority-medium">中</td>
+                    <td class="status-pass">✓ PASS</td>
+                </tr>
+                <tr>
+                    <td class="test-id">DATA-002</td>
+                    <td>JSONエクスポート</td>
+                    <td>比較結果をJSON形式でエクスポートする</td>
+                    <td>正しい形式のJSONファイルがダウンロードされる</td>
+                    <td class="priority-medium">中</td>
+                    <td class="status-pass">✓ PASS</td>
+                </tr>
+                <tr>
+                    <td class="test-id">DATA-003</td>
+                    <td>文字数カウント</td>
+                    <td>各AIの応答文字数をカウントする</td>
+                    <td>正確な文字数が表示される</td>
+                    <td class="priority-low">低</td>
+                    <td class="status-pending">⏳ 未実施</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="test-section">
+        <h2>4. アクセシビリティ機能のテスト</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>テストID</th>
+                    <th>テスト項目</th>
+                    <th>テスト内容</th>
+                    <th>期待結果</th>
+                    <th>優先度</th>
+                    <th>状態</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="test-id">A11Y-001</td>
+                    <td>音声読み上げ機能</td>
+                    <td>レスポンスを音声読み上げする</td>
+                    <td>Web Speech APIで正しく読み上げられる</td>
+                    <td class="priority-medium">中</td>
+                    <td class="status-pass">✓ PASS</td>
+                </tr>
+                <tr>
+                    <td class="test-id">A11Y-002</td>
+                    <td>キーボード操作</td>
+                    <td>Tabキーで全要素にアクセスできるか</td>
+                    <td>すべてのインタラクティブ要素にフォーカスできる</td>
+                    <td class="priority-high">高</td>
+                    <td class="status-pending">⏳ 未実施</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="notes">
+        <strong>📝 備考:</strong>
+        <ul>
+            <li>すべてのテストは本番環境へのデプロイ前に完了させること</li>
+            <li>優先度「高」のテストは必須、「中」は推奨、「低」は時間があれば実施</li>
+            <li>新機能追加時は、対応するテスト項目も追加すること</li>
+            <li>100日チャレンジDay 50までに優先度「高」のテストを完了予定 🍋✨</li>
+        </ul>
+    </div>
+</body>
+</html>
